@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  
+  --color-mint-50: #D1FAE5;
+  --color-mint-100: #E6FFFA;
+  --color-mint-500: #68D391;
+  --color-mint-600: #48BB78;
+  
+  --color-forest-600: #1B6F1B;
+  
+  --color-charcoal-500: #37474F;
+  --color-charcoal-600: #2F3E46;
+  --color-charcoal-800: #1C2529;
+}
+
+@layer base {
+  body {
+    @apply bg-mint-50 text-charcoal-600 antialiased selection:bg-mint-500/30 font-sans;
+    background-attachment: fixed;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 50 Q 25 25 50 50 T 100 50' fill='none' stroke='%231B6F1B' stroke-width='0.5' stroke-opacity='0.1'/%3E%3Cpath d='M0 70 Q 25 45 50 70 T 100 70' fill='none' stroke='%231B6F1B' stroke-width='0.5' stroke-opacity='0.05'/%3E%3Cpath d='M0 30 Q 25 5 50 30 T 100 30' fill='none' stroke='%231B6F1B' stroke-width='0.5' stroke-opacity='0.05'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+}
+
+@layer utilities {
+  .forest-text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-forest-600 to-forest-600/80;
+  }
+
+  .clean-card {
+    @apply bg-white shadow-[0_4px_20px_rgba(27,111,27,0.1)] border border-forest-600/20 rounded-xl;
+  }
+
+  .input-clean {
+    @apply bg-white border border-charcoal-500/20 text-charcoal-600 placeholder:text-charcoal-500/40 focus:ring-2 focus:ring-forest-600 outline-none transition-all rounded-lg;
+  }
+
+  @keyframes pulse-emerald {
+    0%, 100% { box-shadow: 0 0 15px -2px rgba(104, 211, 145, 0.4); border-color: #68D391; }
+    50% { box-shadow: 0 0 25px 2px rgba(104, 211, 145, 0.6); border-color: #48BB78; }
+  }
+
+  @keyframes pulse-rose {
+    0%, 100% { box-shadow: 0 0 15px -2px rgba(244, 63, 94, 0.4); border-color: #F43F5E; }
+    50% { box-shadow: 0 0 25px 2px rgba(244, 63, 94, 0.6); border-color: #E11D48; }
+  }
+
+  @keyframes pulse-amber {
+    0%, 100% { box-shadow: 0 0 15px -2px rgba(245, 158, 11, 0.4); border-color: #F59E0B; }
+    50% { box-shadow: 0 0 25px 2px rgba(245, 158, 11, 0.6); border-color: #D97706; }
+  }
+
+  .led-buy { animation: pulse-emerald 3s infinite ease-in-out; }
+  .led-pass { animation: pulse-rose 3s infinite ease-in-out; }
+  .led-hold { animation: pulse-amber 3s infinite ease-in-out; }
+}
